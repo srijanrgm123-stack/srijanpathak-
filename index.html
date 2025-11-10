@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Srijan Pathak — Learning & eBooks</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#93a3b8;--accent:#06b6d4}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,#071023 0%, #071730 60%);color:#e6eef8;padding:20px}
+    .wrap{max-width:980px;margin:12px auto;padding:20px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    header{display:flex;gap:16px;align-items:center}
+    .avatar{width:110px;height:110px;border-radius:12px;overflow:hidden;border:3px solid rgba(255,255,255,0.04)}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    h1{margin:0;font-size:22px}
+    p.lead{margin:6px 0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    .card{background:var(--card);padding:14px;border-radius:12px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:#032022;text-decoration:none;font-weight:700}
+    .muted{color:var(--muted);font-size:14px}
+    .ebook{display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:8px;margin-bottom:10px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+    .ebook .meta{max-width:60%}
+    .price{font-weight:700}
+    .qr{width:100%;border-radius:8px}
+    form input,form textarea, .input, .textarea{width:100%;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit}
+    .chatbox{height:320px;overflow:auto;padding:10px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);display:flex;flex-direction:column}
+    .msg{margin:6px 0;padding:8px;border-radius:8px;max-width:80%}
+    .msg.me{align-self:flex-end;background:rgba(6,182,212,0.12)}
+    .msg.you{align-self:flex-start;background:rgba(255,255,255,0.03)}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width:880px){.grid{grid-template-columns:1fr;}.avatar{width:86px;height:86px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="avatar"><img src="image.gpeg" alt="Profile image (place image.gpeg in same folder)" /></div>
+      <div>
+        <h1>Srijan Pathak</h1>
+        <div class="muted">Address: Pragatinagar, Devechuli</div>
+        <p class="lead">Ebooks created with the help of ChatGPT. Learn SEO, Affiliate Marketing and ways to earn money online. Price per eBook: <strong>399</strong>.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main>
+        <section class="card">
+          <h2>Our eBooks (locked until payment & contact)</h2>
+          <p class="muted">You must contact me (<strong>srijanrgm123@gmail.com</strong>) before making a payment. We provide knowledge and ideas — we do not guarantee earnings. You must learn and do research yourself.</p>
+
+          <div id="ebooks">
+            <div class="ebook">
+              <div class="meta">
+                <div><strong>SEO: Complete Guide</strong></div>
+                <div class="muted">A practical guide to on-page, off-page and technical SEO.</div>
+              </div>
+              <div>
+                <div class="price">₹399</div>
+                <button class="btn" data-pdf="seo.pdf" onclick="tryDownload(event)">Download</button>
+              </div>
+            </div>
+
+            <div class="ebook">
+              <div class="meta">
+                <div><strong>Affiliate Marketing 101</strong></div>
+                <div class="muted">How to pick products, create content, and monetize through affiliates.</div>
+              </div>
+              <div>
+                <div class="price">₹399</div>
+                <button class="btn" data-pdf="affiliate.pdf" onclick="tryDownload(event)">Download</button>
+              </div>
+            </div>
+
+            <div class="ebook">
+              <div class="meta">
+                <div><strong>How to Earn Money Online</strong></div>
+                <div class="muted">Ideas, strategies and step-by-step methods to create income streams.</div>
+              </div>
+              <div>
+                <div class="price">₹399</div>
+                <button class="btn" data-pdf="earnings.pdf" onclick="tryDownload(event)">Download</button>
+              </div>
+            </div>
+
+          </div>
+
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0" />
+
+          <h3>How it works — simple steps</h3>
+          <ol class="muted">
+            <li>Contact me first at <strong>srijanrgm123@gmail.com</strong> using the contact form or chat box below.</li>
+            <li>After we confirm, scan the payment QR shown on the right and pay <strong>₹399</strong> per eBook.</li>
+            <li>Enter your transaction reference/ID here to verify and unlock the download. I will also send the eBook to your email after confirmation.</li>
+          </ol>
+
+          <div style="margin-top:8px">
+            <label class="muted">Transaction ID (from your payment):</label>
+            <input id="txn" class="input" placeholder="Paste transaction ID here" />
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" onclick="verifyTxn()">Verify & Unlock</button>
+              <button class="btn" onclick="resetUnlock()" style="background:rgba(255,255,255,0.06);color:var(--muted)">Reset</button>
+            </div>
+            <div id="unlockMsg" class="muted" style="margin-top:8px"></div>
+          </div>
+
+        </section>
+
+        <section class="card" style="margin-top:12px">
+          <h3>Contact form (you MUST contact before payment)</h3>
+          <form id="contactForm" onsubmit="handleContact(event)">
+            <input id="name" class="input" placeholder="Your name" required />
+            <input id="email" class="input" placeholder="Your email" required style="margin-top:8px" />
+            <textarea id="message" class="textarea" placeholder="Write a short message (purpose, which eBook, any questions)" rows="4" style="margin-top:8px" required></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" type="submit">Contact Srijan (opens your email)</button>
+              <button class="btn" type="button" onclick="markContacted()" style="background:rgba(255,255,255,0.06);color:var(--muted)">I have already contacted</button>
+            </div>
+            <div class="muted" style="margin-top:8px">Pressing the contact button will open your email app (mailto:) addressed to <strong>srijanrgm123@gmail.com</strong> with your message. After Srijan confirms, click <em>I have already contacted</em> or wait for his instruction.</div>
+          </form>
+        </section>
+
+      </main>
+
+      <aside>
+        <div class="card">
+          <h3>Payment (QR)</h3>
+          <p class="muted">Scan this QR to pay ₹399 per eBook. Make sure you have contacted Srijan first.</p>
+          <img src="image.jpeg" alt="Payment QR (place image.jpeg in same folder)" class="qr" />
+          <div class="muted" style="margin-top:8px">After payment, keep your transaction ID/reference and paste it in the box to verify and unlock downloads.</div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Chat with Srijan (local chat + email)</h3>
+          <div id="chat" class="chatbox"></div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <input id="chatInput" placeholder="Write message" class="input" />
+            <button class="btn" onclick="sendChat()">Send</button>
+          </div>
+          <div style="margin-top:8px" class="muted">Chat saves locally in your browser. You can also forward the conversation to Srijan using the button below.</div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button class="btn" onclick="emailChat()">Send chat to email</button>
+            <button class="btn" onclick="clearChat()" style="background:rgba(255,255,255,0.06);color:var(--muted)">Clear chat</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Notes / Terms</h3>
+          <p class="muted">We provide knowledge about SEO, Affiliate Marketing and methods to earn online. We do NOT guarantee earnings. Results depend on your work and research. By contacting/paying you agree to these terms.</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div>Thank you for visiting my website. Made by <strong>Srijan Pathak</strong> with the help of social media and AI.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple local unlock logic. This is a front-end only demo. Replace with server-side verification for production.
+    const LOCK_KEY = 'srijan_site_unlocked_v1';
+    const CONTACTED_KEY = 'srijan_site_contacted_v1';
+
+    function tryDownload(e){
+      const pdf = e.currentTarget.getAttribute('data-pdf');
+      const unlocked = localStorage.getItem(LOCK_KEY) === 'true';
+      if(!localStorage.getItem(CONTACTED_KEY)){
+        alert('You must contact Srijan (use the contact form or chat) before payment and unlocking. Contact: srijanrgm123@gmail.com');
+        return;
+      }
+      if(!unlocked){
+        alert('This ebook is locked. Please pay using the QR and enter your transaction ID to unlock.');
+        return;
+      }
+      // For demo: attempt to download a file from same folder. Ensure the PDF files exist in same folder.
+      const a = document.createElement('a');
+      a.href = pdf; a.download = pdf; document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    function handleContact(evt){
+      evt.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      const body = encodeURIComponent('Name: '+name+'%0AEmail: '+email+'%0A%0AMessage:%0A'+message);
+      const mailto = `mailto:srijanrgm123@gmail.com?subject=${encodeURIComponent('Contact from website: '+name)}&body=${body}`;
+      window.location.href = mailto;
+      // User should press 'I have already contacted' after mailing.
+    }
+
+    function markContacted(){
+      localStorage.setItem(CONTACTED_KEY,'true');
+      alert('Marked as contacted. You can now use the payment section. Note: Srijan still needs to confirm your contact before final delivery.');
+    }
+
+    function verifyTxn(){
+      const txn = document.getElementById('txn').value.trim();
+      if(!localStorage.getItem(CONTACTED_KEY)){
+        document.getElementById('unlockMsg').textContent = 'Please contact Srijan first before attempting verification.';
+        return;
+      }
+      if(!txn){
+        document.getElementById('unlockMsg').textContent = 'Please enter a transaction ID/reference from your payment.';
+        return;
+      }
+      // In a real site, you'd verify the txn on the server or through the payment provider.
+      // Here we accept any non-empty txn as "verified" for demo purpose and unlock downloads locally.
+      localStorage.setItem(LOCK_KEY,'true');
+      document.getElementById('unlockMsg').textContent = 'Verified locally. Downloads unlocked. We recommend Srijan to confirm and email the eBook as well.';
+    }
+
+    function resetUnlock(){
+      localStorage.removeItem(LOCK_KEY);
+      localStorage.removeItem(CONTACTED_KEY);
+      document.getElementById('unlockMsg').textContent = 'Reset done.';
+    }
+
+    // Chatbox logic (local only)
+    const chatEl = document.getElementById('chat');
+    function renderChat(){
+      const msgs = JSON.parse(localStorage.getItem('srijan_chat') || '[]');
+      chatEl.innerHTML = '';
+      msgs.forEach(m=>{
+        const d = document.createElement('div'); d.className = 'msg '+(m.me? 'me':'you'); d.textContent = m.text; chatEl.appendChild(d);
+      });
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+    function sendChat(){
+      const v = document.getElementById('chatInput');
+      const text = v.value.trim(); if(!text) return; v.value='';
+      const msgs = JSON.parse(localStorage.getItem('srijan_chat') || '[]');
+      msgs.push({text,me:true,ts:Date.now()});
+      // Optionally add automated reply from Srijan (local demo)
+      msgs.push({text:'Thanks — I will respond via email. Please contact me at srijanrgm123@gmail.com before payment.',me:false,ts:Date.now()+100});
+      localStorage.setItem('srijan_chat',JSON.stringify(msgs));
+      renderChat();
+    }
+    function clearChat(){ if(confirm('Clear local chat?')){ localStorage.removeItem('srijan_chat'); renderChat(); } }
+    function emailChat(){
+      const msgs = JSON.parse(localStorage.getItem('srijan_chat') || '[]');
+      if(!msgs.length){ alert('No chat to send'); return; }
+      const body = msgs.map(m=> (m.me? 'You: ':'Srijan: ')+m.text).join('\n');
+      const mailto = `mailto:srijanrgm123@gmail.com?subject=${encodeURIComponent('Chat from website')}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+    }
+
+    // Initial render
+    if(!localStorage.getItem('srijan_chat')){
+      localStorage.setItem('srijan_chat',JSON.stringify([{text:'Hello, I am interested in your eBooks. How do I proceed?',me:true,ts:Date.now()}]));
+    }
+    renderChat();
+  </script>
+</body>
+</html>
